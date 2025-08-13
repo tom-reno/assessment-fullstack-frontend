@@ -1,0 +1,29 @@
+<div id="aff-person-overview" class="aff-view">
+  <aff-view-header titleText="Personen">
+    <aff-icon-button [icon]="faAdd" (buttonClicked)="onClickAddButton()" class="aff-view-header-header-actions" />
+  </aff-view-header>
+  <section class="aff-view__content aff-content">
+    <div class="aff-view__content__actions aff-content__actions aff-actions">
+      <aff-search-input
+        id="aff-person-overview-search-input"
+        (searched)="onSearch($event)"
+        placeholder="Filter nach Suche ..."
+      />
+      <aff-select
+        id="aff-person-overview-color-select"
+        [options]="colorSelectOptions"
+        [(value)]="colorSelection"
+        (optionSelected)="onColorSelected($event)"
+        placeholder="Filter nach Farbe ..."
+      />
+    </div>
+    <aff-table
+      id="aff-person-overview-table"
+      [headerOptions]="tableHeaderOptions"
+      [data]="persons$ | async"
+      noDataText="Keine Einträge gefunden"
+      (rowClicked)="onClickTableRow($event)"
+      (tableSorted)="onSortTable($event)"
+    ></aff-table>
+  </section>
+</div>

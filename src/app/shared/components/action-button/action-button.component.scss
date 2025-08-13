@@ -1,0 +1,26 @@
+@use "colors" as *;
+
+.aff-action-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 32px;
+  margin-left: 16px;
+  padding: 0 16px;
+  background-color: $color-blue-light;
+  box-shadow: none;
+  border: 1px $color-blue;
+  border-radius: 3px;
+  color: $color-white;
+  font-size: 1rem;
+
+  &:hover {
+    background-color: $color-blue;
+    cursor: pointer;
+  }
+
+  &:disabled {
+    background-color: $color-grey-light;
+    cursor: default;
+  }
+}

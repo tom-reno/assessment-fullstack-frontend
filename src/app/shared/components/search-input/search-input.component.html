@@ -1,0 +1,9 @@
+<div class="aff-search-input">
+  <input
+    [attr.id]="id()"
+    [(ngModel)]="searchInput"
+    (keyup)="changeInput($event)"
+    [attr.placeholder]="placeholder()"
+    class="aff-search-input__input"
+  >
+</div>

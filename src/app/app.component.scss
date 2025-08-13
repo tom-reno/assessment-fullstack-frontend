@@ -1,0 +1,53 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+#aff-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+
+  #aff-app-header {
+    display: flex;
+    position: fixed;
+    width: 100%;
+    background-color: $color-black;
+    top: 0;
+    z-index: 10;
+    cursor: default;
+
+    #aff-app-logo {
+      margin-left: 3rem;
+      font-size: 3rem;
+      color: $color-white;
+      letter-spacing: -5px;
+      cursor: pointer;
+    }
+
+    #aff-app-slogan {
+      align-self: flex-start;
+      margin-left: 1rem;
+      margin-top: 1rem;
+      color: $color-white;
+    }
+
+    .aff-app-header__logo {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  #aff-app-main {
+    width: 100%;
+    margin: 72px auto 2rem;
+    padding-left: 16px;
+    padding-right: 16px;
+    z-index: 1;
+
+    @include desktop-view() {
+      max-width: 1536px;
+      padding-left: 96px;
+      padding-right: 96px;
+    }
+  }
+}

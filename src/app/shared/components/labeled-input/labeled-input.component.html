@@ -1,0 +1,20 @@
+<div class="aff-labeled-input" [class.aff-error]="hasError()">
+  <label [attr.for]="id()" class="aff-labeled-input__label">
+    <span>{{ label() }}</span>
+    <span *ngIf="required()">*</span>
+  </label>
+  <div class="aff-labeled-input__input">
+    <input
+      [attr.id]="id()"
+      [type]="type()"
+      [formControl]="formCtrl()"
+      [attr.placeholder]="placeholder()"
+      class="aff-input"
+    >
+    <div class="aff-error-message">
+      <small *ngIf="hasError()" class="aff-error-message__text">
+        {{retrieveErrorMessage()}}
+      </small>
+    </div>
+  </div>
+</div>

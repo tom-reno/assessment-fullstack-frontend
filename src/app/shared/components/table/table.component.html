@@ -1,0 +1,39 @@
+<div class="aff-table">
+  <table
+    id="{{id()}}"
+    [dataSource]="dataSource"
+    mat-table
+    matSort
+    (matSortChange)="onSortChange($event)"
+    class="aff-table__table"
+  >
+    <ng-container *ngFor="let columnId of objectKeys(headerOptions())" [matColumnDef]="columnId">
+      <ng-container>
+        <th
+          id="{{columnId}}"
+          *matHeaderCellDef
+          mat-header-cell
+          mat-sort-header
+          [disabled]="!headerOptions()[columnId].sortable"
+          class="aff-table__table__header__cell"
+          [ngClass]="{'aff-table__table__header__cell--disabled': !headerOptions()[columnId].sortable}"
+        >
+          {{ headerOptions()[columnId].text }}
+        </th>
+        <td *matCellDef="let entry" mat-cell class="aff-table__table__cell">
+          <span class="aff-table__table__cell__label--mobile">{{ headerOptions()[columnId].text }}</span>
+          <div class="aff-table__table__cell__value">{{ entry[columnId] }}</div>
+        </td>
+      </ng-container>
+    </ng-container>
+    <tr *matHeaderRowDef="objectKeys(headerOptions()); sticky: true" mat-header-row class="aff-table__table__header__row"></tr>
+    <tr
+      id="{{id() + '-row-' + (i + 1)}}"
+      *matRowDef="let row; columns: objectKeys(headerOptions()); let i = index"
+      (click)="onRowClick(row)"
+      mat-row
+      class="aff-table__table__row">
+    </tr>
+  </table>
+  <div *ngIf="dataSource.data.length === 0" class="aff-table__table__no-data">{{noDataText()}}</div>
+</div>

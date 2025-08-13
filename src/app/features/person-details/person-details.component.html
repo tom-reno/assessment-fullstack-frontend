@@ -1,0 +1,15 @@
+<div id="aff-person-details" class="aff-view">
+  <ng-container *ngIf="(person$ | async) as person">
+    <aff-view-header titleText="{{ person.name }} {{ person.lastname }}">
+      <aff-icon-button [icon]="faArrowLeft" (buttonClicked)="onBackButtonClick()" class="aff-view-header-title-actions"/>
+    </aff-view-header>
+    <section class="aff-view__content aff-content">
+      <aff-labeled-text label="ID" text="{{person.id}}"></aff-labeled-text>
+      <aff-labeled-text label="Vorname" text="{{person.name}}"></aff-labeled-text>
+      <aff-labeled-text label="Nachname" text="{{person.lastname}}"></aff-labeled-text>
+      <aff-labeled-text label="Postleitzahl" text="{{person.zipcode}}"></aff-labeled-text>
+      <aff-labeled-text label="Ortschaft" text="{{person.city}}"></aff-labeled-text>
+      <aff-labeled-text label="Lieblingsfarbe" text="{{person.color}}"></aff-labeled-text>
+    </section>
+  </ng-container>
+</div>

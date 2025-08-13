@@ -1,0 +1,22 @@
+$breakpoint-mobile: 320px;
+$breakpoint-tablet: 672px;
+$breakpoint-desktop: 992px;
+$breakpoint-desktop-l: 1536px;
+
+@mixin mobile-view {
+  @media screen and (max-width: #{$breakpoint-tablet - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet-view {
+  @media screen and (min-width: #{$breakpoint-tablet}) {
+    @content;
+  }
+}
+
+@mixin desktop-view {
+  @media screen and (min-width: #{$breakpoint-desktop}) {
+    @content;
+  }
+}

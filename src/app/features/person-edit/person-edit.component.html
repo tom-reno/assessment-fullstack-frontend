@@ -1,0 +1,69 @@
+<div id="aff-person-edit" class="aff-view">
+  @let person = person$ | async;
+  <div class="aff-view__header aff-header">
+    <h1 class="aff-view__header__title aff-header__title aff-title">
+      {{ isEdit ? person!.name + ' ' + person!.lastname + ' bearbeiten' : 'Person anlegen' }}
+    </h1>
+  </div>
+  <section class="aff-view__content aff-content">
+    <div class="aff-content__form aff-form">
+      <form [formGroup]="formGroup" (ngSubmit)="onFormSubmit()">
+        <div class="aff-content__form__fields aff-form__fields aff-fields">
+          <aff-labeled-input
+            id="aff-firstname"
+            label="Vorname"
+            [required]="true"
+            [formCtrl]="formControl('name')"
+            [errorMessages]="{
+            required: 'Geben Sie bitte einen Vornamen ein',
+            pattern: 'Geben Sie bitte 2 bis 100 Buchstaben ein'
+          }"
+          />
+          <aff-labeled-input
+            id="aff-lastname"
+            label="Nachname"
+            [required]="true"
+            [formCtrl]="formControl('lastname')"
+            [errorMessages]="{
+            required: 'Geben Sie bitte einen Nachnamen ein',
+            pattern: 'Geben Sie bitte 2 bis 100 Buchstaben ein'
+          }"
+          />
+          <aff-labeled-input
+            id="aff-zipcode"
+            label="Postleitzahl"
+            [required]="true"
+            [formCtrl]="formControl('zipcode')"
+            [errorMessages]="{
+            required: 'Geben Sie bitte eine Postleitzahl ein',
+            pattern: 'Geben Sie bitte genau 5 Zahlen ein'
+          }"
+          />
+          <aff-labeled-input
+            id="aff-city"
+            label="Ortschaft"
+            [required]="true"
+            [formCtrl]="formControl('city')"
+            [errorMessages]="{
+            required: 'Geben Sie bitte eine Ortschaft ein',
+            pattern: 'Geben Sie bitte 1 bis 30 Buchstaben ein'
+          }"
+          />
+          <aff-labeled-select
+            id="aff-color"
+            label="Lieblingsfarbe"
+            [options]="colorSelectOptions"
+            placeholder="Wähle deine Lieblingsfarbe"
+            [required]="true"
+            [formCtrl]="formControl('color')"
+            [errorMessages]="{required: 'Wählen Sie bitte eine Lieblingsfarbe aus'}"
+          />
+        </div>
+        <div class="aff-content__form__actions aff-form__actions aff-actions">
+          <aff-action-button id="aff-person-edit-cancel" label="Abbrechen" (buttonClicked)="cancelEdit()"/>
+          <aff-action-button id="aff-person-edit-save" type="submit" label="Speichern" [disabled]="isSubmitButtonDisabled()"/>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>

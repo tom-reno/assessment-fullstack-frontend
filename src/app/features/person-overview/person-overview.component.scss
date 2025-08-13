@@ -1,0 +1,28 @@
+@use "breakpoints" as *;
+
+#aff-person-overview {
+  .aff-view__content__actions {
+    display: flex;
+    flex-direction: column;
+
+    #aff-person-overview-search-input,
+    #aff-person-overview-color-select {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    @include tablet-view() {
+      flex-direction: row;
+      justify-content: flex-start;
+
+      #aff-person-overview-search-input {
+        width: 256px;
+        margin-right: 1rem;
+      }
+
+      #aff-person-overview-color-select {
+        width: 192px;
+      }
+    }
+  }
+}

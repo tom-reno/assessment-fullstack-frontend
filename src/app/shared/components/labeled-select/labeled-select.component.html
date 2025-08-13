@@ -1,0 +1,26 @@
+<div class="aff-labeled-select" [class.aff-error]="hasError()">
+  <label [attr.for]="id()" class="aff-labeled-select__label">
+    <span>{{ label() }}</span>
+    <span *ngIf="required()">*</span>
+  </label>
+  <div class="aff-labeled-select__input">
+    <select
+      [attr.id]="id()"
+      [formControl]="formCtrl()"
+      [attr.required]="required()"
+      class="aff-input"
+    >
+      <option *ngIf="placeholder()" [value]="null" class="aff-input__placeholder" disabled>
+        {{ placeholder() }}
+      </option>
+      @for (optionId of objectKeys(options()); track $index) {
+        <option [value]="optionId" [attr.selected]="options()[optionId].selected">{{ options()[optionId].label }}</option>
+      }
+    </select>
+    <div class="aff-error-message">
+      <small *ngIf="hasError()" class="aff-error-message__text">
+        {{retrieveErrorMessage()}}
+      </small>
+    </div>
+  </div>
+</div>

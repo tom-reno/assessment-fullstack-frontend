@@ -1,0 +1,111 @@
+@use "breakpoints" as *;
+@use "colors" as *;
+@use "mixins" as *;
+
+.aff-table {
+  &__table {
+    display: flex;
+    flex-direction: column;
+
+    @include desktop-view() {
+      display: table;
+      flex-direction: unset;
+    }
+
+    &__header {
+      &__row {
+        display: flex;
+        align-items: center;
+        font-weight: bold;
+        justify-content: flex-start;
+        border-bottom: 1px solid $color-grey-light;
+
+        @include desktop-view() {
+          display: table-row;
+          align-items: unset;
+        }
+      }
+
+      &__cell {
+        display: flex;
+        min-width: 48px;
+        max-width: 100%;
+        height: 100%;
+        padding: 0 .75rem 0 0;
+        border: none;
+
+        @include desktop-view() {
+          display: table-cell;
+          width: unset;
+          padding: 0 1rem;
+        }
+
+        &--disabled {
+          display: none;
+
+          @include desktop-view() {
+            display: table-cell;
+          }
+        }
+      }
+    }
+
+    &__row {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      padding-bottom: 1rem;
+      padding-top: 1rem;
+      border-bottom: 1px solid $color-grey-light;
+      cursor: default;
+
+      @include desktop-view() {
+        display: table-row;
+        flex-direction: unset;
+        height: 64px;
+      }
+
+      &:hover {
+        background-color: $color-blue-lighter;
+      }
+    }
+
+    &__cell {
+      display: flex;
+      justify-content: space-between;
+      border: none;
+
+      @include desktop-view() {
+        display: table-cell;
+        justify-content: unset;
+        border-bottom: 1px solid $color-grey-light;
+      }
+
+      &__label--mobile {
+        display: inline-block;
+        flex: 50%;
+        font-weight: bold;
+
+        @include desktop-view() {
+          display: none;
+          flex: unset;
+        }
+      }
+
+      &__value {
+        flex: 50%;
+
+        @include desktop-view() {
+          flex: unset;
+        }
+      }
+    }
+
+    &__no-data {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+      color: $color-grey;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<div [attr.id]="id()" class="aff-select">
+  <select [(ngModel)]="value" class="aff-select__input">
+    <option *ngIf="placeholder()" [value]="null" selected class="aff-placeholder" hidden disabled>
+      {{ placeholder() }}
+    </option>
+    @for (optionId of objectKeys(options()); track $index) {
+      <option [value]="optionId" [attr.selected]="options()[optionId].selected">{{ options()[optionId].label }}</option>
+    }
+  </select>
+</div>

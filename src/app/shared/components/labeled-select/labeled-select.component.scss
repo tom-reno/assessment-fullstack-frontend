@@ -1,0 +1,8 @@
+@use "colors" as *;
+@use "mixins" as *;
+
+.aff-labeled-select {
+  .aff-input:has(option.aff-input__placeholder:checked) {
+    color: $color-grey;
+  }
+}
